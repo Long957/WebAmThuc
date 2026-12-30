@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tra cứu đơn hàng - MOCHI HOUSE</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <style>
+    body { background-color: #fff8f6; font-family: Arial, sans-serif; }
+    .navbar-brand { font-weight: bold; color: #d65a6c !important; }
+    .btn-hong { background-color: #d65a6c; color: white; border: none; }
+    .btn-hong:hover { background-color: #b84556; color: white; }
+    .text-hong { color: #d65a6c; }
+    footer { background-color: #f4e6e3; margin-top: 50px; padding: 30px 0 20px; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white border-bottom shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="main.html">MOCHI HOUSE</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menuNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="main.html">Trang chủ</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Thực đơn</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="menu.html?loai=tat-ca">Tất cả các vị</a></li>
+              <li><a class="dropdown-item" href="menu.html?loai=truyen-thong">Vị truyền thống</a></li>
+              <li><a class="dropdown-item" href="menu.html?loai=trai-cay">Nhân trái cây tươi</a></li>
+              <li><a class="dropdown-item" href="menu.html?loai=dac-biet">Vị đặc biệt / Giới hạn</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a class="nav-link" href="combo.html">Combo Quà Tặng</a></li>
+          <li class="nav-item"><a class="nav-link" href="voucher.html">Ưu đãi</a></li>
+          <li class="nav-item"><a class="nav-link" href="chitiet.html">Bảo quản</a></li>
+          <li class="nav-item"><a class="nav-link active" href="tracuu.html">Tra cứu đơn</a></li>
+        </ul>
+        <form class="d-flex me-2" onsubmit="timBanh(event)">
+          <input id="searchInput" class="form-control form-control-sm me-2" type="search" placeholder="Tìm vị bánh...">
+          <button class="btn btn-outline-secondary btn-sm" type="submit">Tìm</button>
+        </form>
+        <a class="btn btn-hong btn-sm" href="main.html#menu">Đặt mua</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="bg-white p-4 rounded shadow-sm">
+          <h3 class="fw-bold text-hong mb-2">Tra Cứu Đơn Hàng</h3>
+          <p class="small text-muted">Nhập số điện thoại bạn đã dùng để đặt bánh tại MOCHI HOUSE.</p>
+          <form class="d-flex gap-2 mb-4" onsubmit="traCuuDon(event)">
+            <input type="tel" id="trackPhoneInput" class="form-control" placeholder="Ví dụ: 0901234567" required>
+            <button type="submit" class="btn btn-hong px-4">Kiểm tra</button>
+          </form>
+          <div id="trackingResult">
+            <div class="alert alert-light border small text-muted mb-0">
+              <i class="bi bi-info-circle"></i> Đặt đơn ở trang chủ hoặc trang combo, sau đó nhập SĐT vào đây để xem lại lịch sử đơn lưu trên trình duyệt.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container text-center">
+      <p class="mb-1">Code bởi: <b id="devName" style="cursor: pointer;" onclick="bamTen()">VuHoangLong</b> • © 2026 MOCHI HOUSE</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
